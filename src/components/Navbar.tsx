@@ -23,9 +23,7 @@ export function Navbar({ onNavigateHome }: NavbarProps) {
       return;
     }
 
-    if (smoothScrollToHash(href)) {
-      window.history.replaceState({}, '', href);
-    }
+    smoothScrollToHash(href);
   };
 
   useEffect(() => {
@@ -48,11 +46,13 @@ export function Navbar({ onNavigateHome }: NavbarProps) {
       <div className="mx-auto flex max-w-[1920px] items-center justify-between px-5 sm:px-10 pt-7 md:pt-9 pb-3">
         <div className="flex items-center gap-6 lg:gap-20">
           <a
-            href="#home-hero"
+            href="/"
             onClick={(e) => {
+              e.preventDefault();
               if (onNavigateHome) {
-                e.preventDefault();
                 onNavigateHome();
+              } else {
+                smoothScrollToHash('#home-hero');
               }
             }}
             className="text-[16px] font-semibold uppercase leading-[16px] text-[#FFFFFF] hover:text-[#B8FF34] transition-colors min-h-[44px] inline-flex items-center"

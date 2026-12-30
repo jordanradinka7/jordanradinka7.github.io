@@ -4,6 +4,7 @@ import {
   TextRollLink,
   ToggleShape,
 } from './MotionPrimitives';
+import { smoothScrollToHash } from '../utils/scroll';
 
 const EMAIL_COMPOSE_URL =
   'https://mail.google.com/mail/?view=cm&fs=1&to=jordanradinka7@gmail.com';
@@ -113,7 +114,14 @@ export function Footer() {
             </a>
           </div>
 
-          <TextRollLink label="BACK TO TOP" href="#home-hero" />
+          <TextRollLink
+            label="BACK TO TOP"
+            href="/"
+            onClick={(e) => {
+              e.preventDefault();
+              smoothScrollToHash('#home-hero');
+            }}
+          />
         </div>
       </div>
     </footer>

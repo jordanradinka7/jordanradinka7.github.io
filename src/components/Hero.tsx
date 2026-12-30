@@ -1,6 +1,7 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
 import { CircularStampBadge, TextRollLink, ToggleShape } from './MotionPrimitives';
+import { smoothScrollToHash } from '../utils/scroll';
 
 export function Hero() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -87,7 +88,15 @@ export function Hero() {
             </p>
 
             <div className="flex items-center justify-between lg:justify-end">
-              <TextRollLink label="SEE ALL" href="#work" className="underline underline-offset-4" />
+              <TextRollLink
+                label="SEE ALL"
+                href="#work"
+                onClick={(e) => {
+                  e.preventDefault();
+                  smoothScrollToHash('#work');
+                }}
+                className="underline underline-offset-4"
+              />
             </div>
           </motion.div>
         </div>

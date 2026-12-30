@@ -69,7 +69,7 @@ export function App() {
 
   const navigateToHome = (hash?: string) => {
     pendingHashRef.current = hash;
-    window.history.pushState({}, '', hash ? `/${hash}` : '/');
+    window.history.pushState({}, '', '/');
     setActiveProject(null);
     setTransitionKey((k) => k + 1);
   };
