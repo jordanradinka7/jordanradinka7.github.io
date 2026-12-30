@@ -90,7 +90,7 @@ export function Hero() {
             <div className="flex items-center justify-between lg:justify-end">
               <TextRollLink
                 label="SEE ALL"
-                href="#work"
+                href="/"
                 onClick={(e) => {
                   e.preventDefault();
                   smoothScrollToHash('#work');
