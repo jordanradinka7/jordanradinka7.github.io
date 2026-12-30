@@ -1,11 +1,11 @@
-import { useState } from 'react';
+import { useState, type MouseEvent } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 
 interface TextRollLinkProps {
   label: string;
   href: string;
   className?: string;
-  onClick?: () => void;
+  onClick?: (e: MouseEvent<HTMLAnchorElement>) => void;
   showArrow?: boolean;
   external?: boolean;
 }

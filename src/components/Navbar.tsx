@@ -1,8 +1,9 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, type MouseEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
 import { NAV_LINKS } from '../data/portfolioData';
 import { TextRollLink } from './MotionPrimitives';
+import { smoothScrollToHash } from '../utils/scroll';
 
 interface NavbarProps {
   onNavigateHome?: (hash?: string) => void;
@@ -10,6 +11,22 @@ interface NavbarProps {
 
 export function Navbar({ onNavigateHome }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
+
+  const handleNavClick = (e: MouseEvent<HTMLAnchorElement>, href: string, closeMenu = false) => {
+    e.preventDefault();
+    if (closeMenu) {
+      setMobileOpen(false);
+    }
+
+    if (onNavigateHome) {
+      onNavigateHome(href);
+      return;
+    }
+
+    if (smoothScrollToHash(href)) {
+      window.history.replaceState({}, '', href);
+    }
+  };
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -26,7 +43,7 @@ export function Navbar({ onNavigateHome }: NavbarProps) {
       initial={{ opacity: 0.001, y: -80 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ type: 'spring', stiffness: 150, damping: 40, mass: 1, delay: 0 }}
-      className="w-full bg-[#000000] text-[#FFFFFF] will-change-transform"
+      className="relative z-40 w-full bg-[#000000] text-[#FFFFFF] will-change-transform"
     >
       <div className="mx-auto flex max-w-[1920px] items-center justify-between px-5 sm:px-10 pt-7 md:pt-9 pb-3">
         <div className="flex items-center gap-6 lg:gap-20">
@@ -54,13 +71,7 @@ export function Navbar({ onNavigateHome }: NavbarProps) {
                 key={link.href}
                 label={link.label}
                 href={link.href}
-                onClick={
-                  onNavigateHome
-                    ? () => {
-                        onNavigateHome(link.href);
-                      }
-                    : undefined
-                }
+                onClick={(e) => handleNavClick(e, link.href)}
               />
             ))}
           </div>
@@ -104,19 +115,14 @@ export function Navbar({ onNavigateHome }: NavbarProps) {
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="lg:hidden overflow-hidden border-t border-[#FFFFFF]/15 bg-[#000000]"
+            className="lg:hidden absolute left-0 right-0 top-full z-50 overflow-hidden border-t border-b border-[#FFFFFF]/15 bg-[#000000]"
           >
             <nav className="flex flex-col px-5 sm:px-10 py-6 gap-2" aria-label="Mobile Navigation">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
-                  onClick={() => {
-                    setMobileOpen(false);
-                    if (onNavigateHome) {
-                      onNavigateHome(link.href);
-                    }
-                  }}
+                  onClick={(e) => handleNavClick(e, link.href, true)}
                   className="flex items-center min-h-[48px] border-b border-[#FFFFFF]/15 text-xl font-bold uppercase text-[#FFFFFF] hover:text-[#B8FF34] transition-colors"
                 >
                   {link.label}

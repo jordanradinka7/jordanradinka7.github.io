@@ -17,6 +17,7 @@ import { StackSection } from './components/StackSection';
 import { Footer } from './components/Footer';
 import { ProjectDetailPage } from './components/ProjectDetailPage';
 import { CASE_STUDIES, type CaseStudy } from './data/portfolioData';
+import { smoothScrollToHash } from './utils/scroll';
 
 function getProjectFromLocation(): CaseStudy | null {
   const match = window.location.pathname.match(/^\/work\/([^/]+)\/?$/);
@@ -76,14 +77,23 @@ export function App() {
   const handleExitComplete = () => {
     const hash = pendingHashRef.current;
     pendingHashRef.current = undefined;
-    if (hash) {
-      window.setTimeout(() => {
-        const target = document.querySelector(hash);
-        target?.scrollIntoView({ behavior: 'smooth' });
-      }, 60);
-    } else {
+    if (!hash) {
       window.scrollTo({ top: 0, behavior: 'auto' });
+      return;
     }
+
+    let attempts = 0;
+    const tryScroll = () => {
+      if (smoothScrollToHash(hash)) {
+        return;
+      }
+      if (attempts < 20) {
+        attempts += 1;
+        window.setTimeout(tryScroll, 30);
+      }
+    };
+
+    window.setTimeout(tryScroll, 20);
   };
 
   const pageKey = activeProject ? activeProject.id : 'home';

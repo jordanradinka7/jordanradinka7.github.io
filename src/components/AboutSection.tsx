@@ -105,12 +105,9 @@ export function AboutSection() {
 
             {/* Work Experience Rows (Portz Award-row aesthetic + View details popup) */}
             <div id="experience" className="pt-2 scroll-mt-16">
-              <div className="flex items-center justify-between gap-4 mb-5">
+              <div className="mb-5">
                 <span className="text-[18px] sm:text-[20px] font-semibold uppercase text-[#FFFFFF]">
                   Work Experience
-                </span>
-                <span className="font-mono text-xs uppercase tracking-widest text-[#FFFFFF]/55">
-                  Click any role for details
                 </span>
               </div>
 

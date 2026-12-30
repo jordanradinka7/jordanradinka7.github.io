@@ -19,6 +19,7 @@ public/
 src/
   components/               # Modular section & detail page components
   data/portfolioData.ts     # Case studies, work experience, process & stack data
+  utils/scroll.ts           # Smooth section scroll helper
   App.tsx                   # Main app shell & SPA route state
   index.css                 # Theme tokens & base styles
 ```

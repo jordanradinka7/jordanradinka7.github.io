@@ -21,9 +21,9 @@ export function Footer() {
           className="relative flex flex-col items-center text-center border-t border-[#FFFFFF]/15 pt-16 sm:pt-20"
         >
           {/* Website Ornaments: Symmetrical ToggleShape flanking LET'S COLLABORATE */}
-          <div className="mb-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mb-7 sm:mb-8 flex flex-nowrap items-center justify-center gap-2.5 sm:gap-4">
             <ToggleShape />
-            <span className="inline-flex items-center rounded-[3px] bg-[#B8FF34] px-[20px] py-[3px] text-[14px] font-semibold uppercase leading-[20px] tracking-[3px] text-[#000000]">
+            <span className="inline-flex items-center whitespace-nowrap rounded-[3px] bg-[#B8FF34] px-3 sm:px-[20px] py-[4px] sm:py-[3px] text-[11px] sm:text-[14px] font-semibold uppercase leading-[18px] sm:leading-[20px] tracking-[1.5px] sm:tracking-[3px] text-[#000000]">
               LET&apos;S COLLABORATE
             </span>
             <ToggleShape />
@@ -38,27 +38,27 @@ export function Footer() {
             className="hidden lg:block absolute right-4 top-12 opacity-85"
           />
 
-          <h2 className="max-w-5xl text-[3.25rem] sm:text-[5.25rem] lg:text-[7rem] font-bold uppercase leading-[0.9] tracking-[-0.045em] text-[#FFFFFF]">
+          <h2 className="max-w-5xl text-[2.6rem] sm:text-[5.25rem] lg:text-[7rem] font-bold uppercase leading-[0.94] sm:leading-[0.9] tracking-[-0.045em] text-[#FFFFFF]">
             LET&apos;S BUILD PRODUCTS USERS LOVE
           </h2>
 
-          <p className="mt-6 max-w-2xl text-[18px] sm:text-[20px] font-semibold uppercase leading-[28px] text-[#FFFFFF]/85">
+          <p className="mt-5 sm:mt-6 max-w-2xl text-[15px] sm:text-[20px] font-semibold uppercase leading-[23px] sm:leading-[28px] text-[#FFFFFF]/85">
             &ldquo;Open to UI/UX Designer and Product Manager roles, bringing user research, unified design systems, and cross-functional execution to your team.&rdquo;
           </p>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-8 w-full max-w-[320px] sm:max-w-none flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
             <a
               href={EMAIL_COMPOSE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center min-h-[44px] rounded-[3px] bg-[#FFFFFF] px-5 py-2.5 text-[16px] font-semibold uppercase leading-[20px] text-[#000000] hover:bg-[#D2FF98] transition-colors"
+              className="inline-flex w-full sm:w-auto items-center justify-center min-h-[46px] sm:min-h-[44px] rounded-[3px] bg-[#FFFFFF] px-4 sm:px-5 py-2.5 text-[13px] sm:text-[16px] font-semibold uppercase leading-[20px] text-[#000000] hover:bg-[#D2FF98] transition-colors"
             >
               jordanradinka7@gmail.com
             </a>
             <a
               href="/Jordan-UIUX-CV.pdf"
               download="Jordan-UIUX-CV.pdf"
-              className="inline-flex items-center justify-center min-h-[44px] rounded-[3px] border border-[#FFFFFF]/40 px-5 py-2.5 text-[16px] font-semibold uppercase leading-[20px] text-[#FFFFFF] hover:border-[#B8FF34] hover:text-[#B8FF34] transition-colors"
+              className="inline-flex w-full sm:w-auto items-center justify-center min-h-[46px] sm:min-h-[44px] rounded-[3px] border border-[#FFFFFF]/40 px-4 sm:px-5 py-2.5 text-[13px] sm:text-[16px] font-semibold uppercase leading-[20px] text-[#FFFFFF] hover:border-[#B8FF34] hover:text-[#B8FF34] transition-colors"
             >
               Download Resume
             </a>
