@@ -88,21 +88,15 @@ export function Navbar({ onNavigateHome }: NavbarProps) {
         <button
           type="button"
           onClick={() => setMobileOpen((prev) => !prev)}
-          className="lg:hidden inline-flex items-center gap-2 min-h-[44px] min-w-[44px] px-3 rounded-[3px] border border-[#FFFFFF]/30 text-[#FFFFFF] text-xs font-mono uppercase tracking-wider"
+          className="lg:hidden inline-flex items-center justify-center min-h-[44px] min-w-[44px] rounded-[3px] border border-[#FFFFFF]/30 text-[#FFFFFF] hover:border-[#B8FF34] hover:text-[#B8FF34] transition-colors"
           aria-expanded={mobileOpen}
           aria-controls="mobile-nav-menu"
           aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
         >
           {mobileOpen ? (
-            <>
-              <X className="h-4 w-4" aria-hidden="true" />
-              <span>Close</span>
-            </>
+            <X className="h-5 w-5" aria-hidden="true" />
           ) : (
-            <>
-              <Menu className="h-4 w-4" aria-hidden="true" />
-              <span>Menu</span>
-            </>
+            <Menu className="h-5 w-5" aria-hidden="true" />
           )}
         </button>
       </div>
