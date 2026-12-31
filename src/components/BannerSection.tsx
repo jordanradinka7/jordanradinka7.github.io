@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform, useReducedMotion } from 'framer-motion';
 
 export function BannerSection() {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -9,9 +9,14 @@ export function BannerSection() {
     target: containerRef,
     offset: ['start end', 'end start'],
   });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   // Replicates Framer's scroll-linked perspective(1200px) scale(1.2 -> 1.0)
-  const scale = useTransform(scrollYProgress, [0, 1], [1.2, 1]);
+  const scale = useTransform(smoothProgress, [0, 1], [1.2, 1]);
 
   return (
     <section ref={containerRef} className="w-full bg-[#000000] text-[#FFFFFF]">

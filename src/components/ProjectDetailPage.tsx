@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform, useReducedMotion } from 'framer-motion';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { CASE_STUDIES, type CaseStudy } from '../data/portfolioData';
 import { CaseStudyVisual } from './CaseStudyVisual';
@@ -13,9 +13,9 @@ interface ProjectDetailPageProps {
 
 const SPRING_TRANSITION = {
   type: 'spring' as const,
-  stiffness: 150,
-  damping: 36,
-  mass: 1,
+  stiffness: 105,
+  damping: 24,
+  mass: 0.9,
 };
 
 function NarrativeRow({
@@ -62,7 +62,12 @@ export function ProjectDetailPage({
     target: heroMockupRef,
     offset: ['start end', 'end start'],
   });
-  const mockupScale = useTransform(scrollYProgress, [0, 1], [1.12, 1]);
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 28,
+    restDelta: 0.001,
+  });
+  const mockupScale = useTransform(smoothProgress, [0, 1], [1.12, 1]);
 
   const currentIdx = CASE_STUDIES.findIndex((item) => item.id === project.id);
   const nextProject = CASE_STUDIES[(currentIdx + 1) % CASE_STUDIES.length];
@@ -269,7 +274,7 @@ export function ProjectDetailPage({
       </section>
 
       {/* Bottom Navigation: Back to Work & Next Portfolio */}
-      <section className="mx-auto max-w-[1920px] px-5 sm:px-10 pt-12 pb-20 sm:pb-28 border-t border-[#FFFFFF]/15">
+      <section className="mx-auto max-w-[1920px] px-5 sm:px-10 pt-12 pb-12 sm:pb-16 border-t border-[#FFFFFF]/15">
         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-6">
           <button
             type="button"

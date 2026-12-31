@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform, useReducedMotion } from 'framer-motion';
 import { PROCESS_STEPS, type ProcessStep } from '../data/portfolioData';
 
 function ProcessIcon({ type }: { type: ProcessStep['iconType'] }) {
@@ -139,7 +139,12 @@ export function ProcessSection() {
     target: stickyImgRef,
     offset: ['start end', 'end start'],
   });
-  const stickyImgScale = useTransform(scrollYProgress, [0, 1], [1.12, 1]);
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 28,
+    restDelta: 0.001,
+  });
+  const stickyImgScale = useTransform(smoothProgress, [0, 1], [1.12, 1]);
 
   return (
     <section id="process" className="w-full bg-[#000000] text-[#FFFFFF]">
@@ -149,7 +154,7 @@ export function ProcessSection() {
           initial={{ opacity: 0.001, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ type: 'spring', stiffness: 150, damping: 40, mass: 1 }}
+          transition={{ type: 'spring', stiffness: 105, damping: 24, mass: 0.9 }}
           className="text-center flex flex-col items-center gap-3"
         >
           <span className="text-[18px] sm:text-[24px] font-semibold uppercase leading-[28px] text-[#FFFFFF]">
@@ -194,7 +199,7 @@ export function ProcessSection() {
                 initial={{ opacity: 0.001, y: 40 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
-                transition={{ type: 'spring', stiffness: 150, damping: 40, mass: 1, delay: idx * 0.08 }}
+                transition={{ type: 'spring', stiffness: 105, damping: 24, mass: 0.9, delay: idx * 0.08 }}
                 className="pb-12 sm:pl-5 border-b border-[#A3A3A3]/40 flex flex-col gap-6"
               >
                 <div className="flex items-center justify-between gap-4">

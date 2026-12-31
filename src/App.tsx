@@ -34,8 +34,8 @@ export function App() {
   const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll();
   const smoothScrollProgress = useSpring(scrollYProgress, {
-    stiffness: 220,
-    damping: 32,
+    stiffness: 160,
+    damping: 30,
     restDelta: 0.001,
   });
 
@@ -135,14 +135,12 @@ export function App() {
           <AnimatePresence mode="wait" onExitComplete={handleExitComplete}>
             <motion.div
               key={pageKey}
-              initial={prefersReducedMotion ? false : { opacity: 0.001, y: 40 }}
+              initial={prefersReducedMotion ? false : { opacity: 0.001, y: 28 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -24 }}
+              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -18 }}
               transition={{
-                type: 'spring',
-                stiffness: 170,
-                damping: 32,
-                mass: 0.85,
+                duration: 0.38,
+                ease: [0.22, 1, 0.36, 1],
               }}
               className="will-change-transform"
             >

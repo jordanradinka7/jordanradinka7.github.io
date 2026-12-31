@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'framer-motion';
+import { motion, useScroll, useSpring, useTransform, useReducedMotion } from 'framer-motion';
 import { CircularStampBadge, TextRollLink, ToggleShape } from './MotionPrimitives';
 import { smoothScrollToHash } from '../utils/scroll';
 
@@ -11,7 +11,12 @@ export function Hero() {
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
-  const badgeY = useTransform(scrollYProgress, [0, 1], [0, -48]);
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 28,
+    restDelta: 0.001,
+  });
+  const badgeY = useTransform(smoothProgress, [0, 1], [0, -48]);
 
   return (
     <section ref={sectionRef} id="home-hero" className="w-full bg-[#000000] text-[#FFFFFF]">
@@ -23,7 +28,7 @@ export function Hero() {
               <motion.p
                 initial={prefersReducedMotion ? false : { opacity: 0.001, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ type: 'spring', stiffness: 150, damping: 40, mass: 1 }}
+                transition={{ type: 'spring', stiffness: 105, damping: 24, mass: 0.9 }}
                 className="text-[18px] font-semibold uppercase leading-[18px] text-[#FFFFFF]"
               >
                 PORTFOLIO
@@ -36,7 +41,7 @@ export function Hero() {
                   <motion.span
                     initial={prefersReducedMotion ? false : { opacity: 0.001, y: 95 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ type: 'spring', stiffness: 150, damping: 40, mass: 1, delay: 0 }}
+                    transition={{ type: 'spring', stiffness: 105, damping: 24, mass: 0.9, delay: 0 }}
                     className="block will-change-transform"
                   >
                     UI/UX
@@ -46,7 +51,7 @@ export function Hero() {
                   <motion.span
                     initial={prefersReducedMotion ? false : { opacity: 0.001, y: 95 }}
                     animate={{ opacity: 1, y: 0 }}
-                    transition={{ type: 'spring', stiffness: 150, damping: 40, mass: 1, delay: 0.2 }}
+                    transition={{ type: 'spring', stiffness: 105, damping: 24, mass: 0.9, delay: 0.16 }}
                     className="block will-change-transform"
                   >
                     DESIGNER
@@ -66,7 +71,7 @@ export function Hero() {
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0.001, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ type: 'spring', stiffness: 150, damping: 40, mass: 1, delay: 0.28 }}
+              transition={{ type: 'spring', stiffness: 105, damping: 24, mass: 0.9, delay: 0.24 }}
               className="flex items-center gap-4"
             >
               <ToggleShape />
@@ -80,7 +85,7 @@ export function Hero() {
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0.001, y: 32 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ type: 'spring', stiffness: 150, damping: 40, mass: 1, delay: 0.22 }}
+            transition={{ type: 'spring', stiffness: 105, damping: 24, mass: 0.9, delay: 0.18 }}
             className="lg:w-[35%] lg:max-w-[472px] flex flex-col justify-between gap-10 lg:gap-48"
           >
             <p className="text-[16px] font-semibold uppercase leading-[22px] text-[#FFFFFF] lg:pr-10">

@@ -63,7 +63,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
             initial={{ opacity: 0.001, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
-            transition={{ type: 'spring', stiffness: 150, damping: 40, mass: 1 }}
+            transition={{ type: 'spring', stiffness: 105, damping: 24, mass: 0.9 }}
             className="max-w-[550px] text-[3.125rem] sm:text-[4.375rem] lg:text-[5.625rem] font-bold uppercase leading-[0.96] tracking-[-0.045em] text-[#FFFFFF]"
           >
             MY
@@ -75,7 +75,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
             initial={{ opacity: 0.001, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
-            transition={{ type: 'spring', stiffness: 150, damping: 40, mass: 1, delay: 0.1 }}
+            transition={{ type: 'spring', stiffness: 105, damping: 24, mass: 0.9, delay: 0.1 }}
             className="max-w-[500px] pt-2 flex flex-col lg:items-end gap-5"
           >
             <NeonTagPill label="explore" />
@@ -93,7 +93,7 @@ export function WorkSection({ onSelectProject }: WorkSectionProps) {
               initial={{ opacity: 0.001, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
-              transition={{ type: 'spring', stiffness: 150, damping: 40, mass: 1, delay: (idx % 2) * 0.1 }}
+              transition={{ type: 'spring', stiffness: 105, damping: 24, mass: 0.9, delay: (idx % 2) * 0.08 }}
             >
               <button
                 type="button"

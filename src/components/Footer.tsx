@@ -13,13 +13,13 @@ export function Footer() {
   return (
     <footer className="w-full bg-[#000000] text-[#FFFFFF]">
       {/* Final CTA Block */}
-      <div className="mx-auto max-w-[1920px] px-5 sm:px-10 pt-24 sm:pt-32 lg:pt-[140px]">
+      <div className="mx-auto max-w-[1920px] px-5 sm:px-10 pt-6 sm:pt-10">
         <motion.div
           initial={{ opacity: 0.001, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ type: 'spring', stiffness: 150, damping: 40, mass: 1 }}
-          className="relative flex flex-col items-center text-center border-t border-[#FFFFFF]/15 pt-16 sm:pt-20"
+          transition={{ type: 'spring', stiffness: 105, damping: 24, mass: 0.9 }}
+          className="relative flex flex-col items-center text-center border-t border-[#FFFFFF]/15 pt-16 sm:pt-24"
         >
           {/* Website Ornaments: Symmetrical ToggleShape flanking LET'S COLLABORATE */}
           <div className="mb-7 sm:mb-8 flex flex-nowrap items-center justify-center gap-2.5 sm:gap-4">
@@ -83,7 +83,7 @@ export function Footer() {
           initial={{ opacity: 0.001, y: 50, scale: 0.96 }}
           whileInView={{ opacity: 1, y: 0, scale: 1 }}
           viewport={{ once: true, margin: '-60px' }}
-          transition={{ type: 'spring', stiffness: 140, damping: 36, mass: 1 }}
+          transition={{ type: 'spring', stiffness: 105, damping: 24, mass: 0.9 }}
           className="relative w-full text-center overflow-hidden will-change-transform"
         >
           <CircularStampBadge

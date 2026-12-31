@@ -4,6 +4,7 @@ import {
   motion,
   AnimatePresence,
   useScroll,
+  useSpring,
   useTransform,
   useReducedMotion,
 } from 'framer-motion';
@@ -20,7 +21,12 @@ export function AboutSection() {
     target: portraitRef,
     offset: ['start end', 'end start'],
   });
-  const portraitScale = useTransform(scrollYProgress, [0, 1], [1.12, 1]);
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 110,
+    damping: 28,
+    restDelta: 0.001,
+  });
+  const portraitScale = useTransform(smoothProgress, [0, 1], [1.12, 1]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -54,7 +60,7 @@ export function AboutSection() {
               initial={{ opacity: 0.001, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
-              transition={{ type: 'spring', stiffness: 150, damping: 40, mass: 1 }}
+              transition={{ type: 'spring', stiffness: 105, damping: 24, mass: 0.9 }}
               className="text-[3.125rem] sm:text-[4.375rem] lg:text-[5.625rem] font-bold uppercase leading-[0.96] tracking-[-0.045em] text-[#FFFFFF]"
             >
               ABOUT JORDAN
@@ -123,9 +129,9 @@ export function AboutSection() {
                       viewport={{ once: true, margin: '-30px' }}
                       transition={{
                         type: 'spring',
-                        stiffness: 150,
-                        damping: 40,
-                        mass: 1,
+                        stiffness: 105,
+                        damping: 24,
+                        mass: 0.9,
                         delay: idx * 0.06,
                       }}
                       onClick={() => setSelectedExperience(item)}

@@ -110,7 +110,7 @@ function StackLogo({ type }: { type: StackItem['iconType'] }) {
 export function StackSection() {
   return (
     <section id="stack" className="w-full bg-[#000000] text-[#FFFFFF] scroll-mt-10">
-      <div className="mx-auto max-w-[1920px] px-5 sm:px-10 pt-20 sm:pt-32 lg:pt-[120px] pb-16">
+      <div className="mx-auto max-w-[1920px] px-5 sm:px-10 pt-20 sm:pt-32 lg:pt-[120px] pb-10 sm:pb-12">
         {/* Sticky Header (matches Portz sticky header over stack list) */}
         <div className="lg:sticky lg:top-0 z-10 bg-[#000000] pt-5 pb-10 sm:pb-16 flex flex-col sm:flex-row sm:items-end justify-between gap-6">
           <div className="flex flex-col gap-2.5">
@@ -135,8 +135,8 @@ export function StackSection() {
               initial={{ opacity: 0.001, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
-              transition={{ type: 'spring', stiffness: 150, damping: 40, mass: 1, delay: idx * 0.06 }}
-              className="group flex flex-col sm:flex-row items-start gap-6 sm:gap-10 pb-10 border-b border-[#A3A3A3]/30 hover:border-[#B8FF34]/50 transition-colors"
+              transition={{ type: 'spring', stiffness: 105, damping: 24, mass: 0.9, delay: idx * 0.06 }}
+              className="group flex flex-col sm:flex-row items-start gap-6 sm:gap-10 pb-10 border-b border-[#A3A3A3]/30 last:border-b-0 last:pb-0 hover:border-[#B8FF34]/50 transition-colors"
             >
               <div className="transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105">
                 <StackLogo type={tool.iconType} />

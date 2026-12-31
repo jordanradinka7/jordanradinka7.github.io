@@ -57,7 +57,7 @@ export function TextRollLink({
     >
       <motion.span
         animate={prefersReducedMotion ? undefined : { y: hovered ? -22 : 0 }}
-        transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+        transition={{ type: 'spring', stiffness: 260, damping: 24, mass: 0.7 }}
         className="flex flex-col h-[44px] shrink-0 will-change-transform"
       >
         <span className="flex h-[22px] shrink-0 items-center">{innerContent}</span>
