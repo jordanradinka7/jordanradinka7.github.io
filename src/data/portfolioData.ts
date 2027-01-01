@@ -222,7 +222,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     problem:
       'Josal customers switching between daily rides, instant delivery, intercity travel, and food orders needed consistent navigation, accurate pickup pin placement, and clear live order-tracking states.',
     approach:
-      'Designed a unified home-grid and bottom-sheet map booking flow for Josal ride-hailing, ran user research and usability testing across customer segments, and unified all four services under one reusable Figma design system while prioritizing roadmap releases with engineering and operations.',
+      'Designed a unified home-grid, bottom-sheet map booking flow, and multi-stop ride experience (up to 5 addresses: 4 passenger destinations and 1 stopover, with fares calculated from accumulated point-to-point distance) based on competitor analysis, validated through user research and usability testing under one reusable Figma design system.',
     outcome:
       'Helped drive growth to 11,000+ downloads across the App Store and Play Store, accelerated design-to-developer handoff, and delivered a consistent booking experience across all four Josal services.',
     designProcess: [
@@ -288,7 +288,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     approach:
       'Redesigned the driver onboarding experience with intuitive user flows, wireframes, and interactive prototypes, validated through usability testing with driver partners.',
     outcome:
-      'Sped up onboarding activation for 10,000+ driver partners and maintained visual consistency across the 3-platform design system.',
+      'Sped up maximum driver activation from 7x24 hours to 2x24 hours (~71% faster) for 10,000+ driver partners while maintaining visual consistency across the 3-app design system.',
     designProcess: [
       {
         step: '01',
@@ -326,7 +326,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Prioritized large, unmistakable order-acceptance and trip-status actions.',
     ],
     finalOutcome:
-      'Accelerated activation for 10,000+ driver partners while unifying Driver App UI with the Customer and Merchant apps.',
+      'Cut maximum driver activation time from 7x24h to 2x24h (~71% faster) for 10,000+ driver partners while unifying Driver App UI with the Customer and Merchant apps.',
     lessonsLearned:
       'Testing prototypes directly with drivers uncovered real-world legibility needs that desktop reviews alone would miss.',
     tools: ['Figma & FigJam', 'User Research', 'Usability Testing', 'Design System', 'Product Management'],
@@ -477,7 +477,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     approach:
       'Mapped the end-to-end user journey from exploration to purchase, built a design system and interactive prototype from scratch, and iterated closely with doctor and marketing teams.',
     outcome:
-      'Delivered a PWA shopping interface that has consistently supported an average of 5 purchase transactions per month since launch and accelerated design validation with stakeholders.',
+      'Delivered a cohesive skincare PWA shopping interface from product exploration to checkout and accelerated cross-team design validation with doctors and marketing.',
     designProcess: [
       {
         step: '01',
@@ -515,7 +515,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       'Designed lightweight PWA navigation patterns optimized for mobile thumb reach.',
     ],
     finalOutcome:
-      'Shipped a cohesive skincare PWA from scratch that consistently supports an average of 5 purchase transactions per month since launch.',
+      'Shipped a cohesive skincare PWA interface from scratch that streamlined product discovery to checkout and sped up cross-team validation.',
     lessonsLearned:
       'Building a lean design system early allowed rapid iteration when balancing medical accuracy from doctors with conversion goals from marketing.',
     tools: ['Figma & FigJam', 'PWA', 'User Journey', 'Design System', 'Prototyping'],
@@ -655,43 +655,48 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     role: 'UI/UX Designer / Product Manager',
     period: 'Jun 2023 - Present',
     summary:
-      'Leading end-to-end UX design for the Customer, Driver, and Merchant apps while setting product roadmap priorities.',
+      'Leading end-to-end UX design across 3 apps (Customer, Driver, Merchant) while setting feature roadmap priorities as Product Manager.',
     highlights: [
       { value: '11,000+', label: 'Downloads' },
       { value: '10,000+', label: 'Driver Partners' },
-      { value: '3', label: 'Platforms' },
+      { value: '~71%', label: 'Faster Activation (7x24h to 2x24h)' },
     ],
     tags: [
       'Ride-hailing',
       'Product Management',
+      'Multi-Stop Flow',
       'Design System',
       'User Research',
       'Usability Testing',
     ],
     details: [
       {
-        label: '3-Platform Product UX',
-        text: 'Led end-to-end UX across the Customer App (ride-hailing, instant delivery, intercity travel, food ordering), Driver App (navigation, order acceptance, trip management, transaction reports), and Merchant App for MSMEs, reaching 11,000+ downloads on App Store & Play Store.',
+        label: '3-App Product UX',
+        text: 'Led end-to-end UX design for 3 apps: Customer App (ride-hailing, instant delivery, intercity travel, food ordering), Driver App (navigation, orders, trips, transaction reports), and Merchant App for MSME partners, reaching 11,000+ downloads on App Store and Play Store.',
       },
       {
-        label: 'Driver Onboarding',
-        text: 'Redesigned the driver onboarding flow through clearer user flows, wireframes, and interactive prototypes, accelerating activation for 10,000+ driver partners.',
+        label: 'Driver Onboarding (~71% Faster)',
+        text: 'Redesigned driver onboarding (user flows, wireframes, interactive prototypes) for 10,000+ driver partners; maximum activation time dropped from 7x24 hours to 2x24 hours (~71% faster).',
       },
       {
-        label: 'Unified Design System',
-        text: 'Built a shared design system and UI component library across all 3 platforms to maintain visual consistency and shorten the design-to-developer handoff cycle.',
+        label: 'Product Roadmap',
+        text: 'Defined feature roadmap priorities as Product Manager alongside developers, business stakeholders, operations, and marketing teams.',
+      },
+      {
+        label: 'Multi-Stop Feature',
+        text: 'Prioritized the multi-stop feature based on competitor analysis and designed its end-to-end flow (up to 5 addresses: 4 passenger destinations and 1 stopover), with fares calculated from accumulated point-to-point distance.',
       },
       {
         label: 'Research & Usability',
-        text: 'Conducted user research and usability testing across customers, drivers, and merchants to deliver data-driven design improvements.',
+        text: 'Led user research and usability testing across 3 user segments (customers, drivers, merchants) as the basis for design recommendations.',
       },
       {
-        label: 'Product Management',
-        text: 'Defined feature roadmap priorities alongside engineering, business stakeholders, operations, and marketing teams.',
+        label: 'Unified Design System',
+        text: 'Built a unified design system across 3 apps to maintain visual consistency and accelerate developer handoff.',
       },
       {
         label: 'Company Profile Web',
-        text: 'Designed and launched a responsive company profile website to strengthen brand credibility and business communication.',
+        text: 'Designed and launched a responsive company profile website to strengthen brand credibility.',
       },
     ],
   },
@@ -701,25 +706,25 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     role: 'UI/UX Designer (Freelance)',
     period: 'Jan 2023 - Mar 2023',
     summary:
-      'Designed a Progressive Web App (PWA) for purchasing skincare products, from end-to-end user journey to interactive prototype.',
+      'Designed a Progressive Web App (PWA) interface for purchasing skincare products, from product exploration to transaction.',
     highlights: [{ label: 'Design system & prototype built from scratch' }],
     tags: ['Healthcare/Beauty', 'PWA', 'User Journey', 'Design System', 'Prototyping'],
     details: [
       {
-        label: 'PWA E-Commerce UI',
-        text: 'Designed a Progressive Web App (PWA) skincare shopping interface that has consistently supported an average of 5 purchase transactions per month since launch.',
+        label: 'PWA Shopping Interface',
+        text: 'Designed a Progressive Web App (PWA) interface for purchasing skincare products, covering the full flow from product exploration to transaction.',
       },
       {
         label: 'End-to-End User Journey',
-        text: 'Mapped the discovery-to-checkout journey so users can quickly find skincare products suited to their skin needs.',
+        text: 'Mapped the end-to-end user journey so users can more easily find products suited to their skin needs.',
       },
       {
         label: 'Design System & Prototype',
-        text: 'Built a design system and interactive prototype from scratch, accelerating validation with the doctor and marketing teams.',
+        text: 'Built a design system and interactive prototype from scratch to accelerate cross-team design validation.',
       },
       {
-        label: 'Stakeholder Alignment',
-        text: 'Balanced business goals, product education, and usability through iterative reviews with medical and marketing stakeholders.',
+        label: 'Cross-Team Alignment',
+        text: 'Aligned business needs, product education, and user experience with the doctor and marketing teams.',
       },
     ],
   },
@@ -729,25 +734,25 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
     role: 'UI/UX Designer (Freelance)',
     period: 'Dec 2022 - Feb 2023',
     summary:
-      'Designed a digital book e-commerce platform that simplified search, information architecture, and checkout.',
+      'Designed a digital book e-commerce interface that simplified search and purchasing.',
     highlights: [{ label: 'Restructured information architecture & checkout flow' }],
     tags: ['E-commerce', 'Information Architecture', 'Design System', 'Usability Testing'],
     details: [
       {
         label: 'Digital Book Storefront',
-        text: 'Designed a digital book e-commerce interface focused on faster book discovery and simpler purchasing.',
+        text: 'Designed a digital book e-commerce interface that simplified product discovery and purchasing.',
       },
       {
         label: 'Information Architecture',
-        text: 'Restructured categories, book detail pages, and the checkout flow to improve navigation clarity and reduce drop-off friction.',
+        text: 'Restructured information architecture from book categories and details to checkout to reduce purchase friction.',
       },
       {
-        label: 'Component Library',
-        text: 'Created a reusable design system and UI component set to speed up design delivery and developer handoff.',
+        label: 'Reusable Design System',
+        text: 'Built a design system and reusable UI components to accelerate design delivery and developer handoff.',
       },
       {
-        label: 'Client Reviews & Testing',
-        text: 'Led direct client design reviews and usability testing to resolve user pain points before engineering implementation.',
+        label: 'Testing & Client Review',
+        text: 'Conducted usability testing and led design review sessions with clients prior to development.',
       },
     ],
   },

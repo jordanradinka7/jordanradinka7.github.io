@@ -164,7 +164,7 @@ export function CaseStudyVisual({ type }: CaseStudyVisualProps) {
               </div>
             </div>
             <span className="border border-[#FFFFFF]/40 px-2.5 py-1 rounded-[3px] font-mono text-[10px] uppercase">
-              5/MO AVG
+              PROTOTYPE
             </span>
           </div>
         </div>

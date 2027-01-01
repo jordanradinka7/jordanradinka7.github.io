@@ -66,7 +66,7 @@ export function AboutSection() {
               ABOUT JORDAN
             </motion.h2>
             <p className="text-[18px] sm:text-[20px] font-semibold uppercase leading-[28px] sm:leading-[32px] tracking-[0.4px] text-[#FFFFFF]/90">
-              Results-oriented UI/UX Designer and Product Manager experienced in turning user research and business goals into shipped digital products.
+              UI/UX Designer &amp; Product Manager with 4+ years of experience turning user research and roadmap strategy into shipped mobile and web products.
             </p>
           </div>
 
@@ -105,7 +105,7 @@ export function AboutSection() {
                 [ ABOUT ME ]
               </span>
               <p className="font-body text-[20px] sm:text-[22px] leading-[29px] tracking-[0.2px] text-[#FFFFFF]">
-                I am Jordan Radinka Tadeo, a UI/UX Designer and Product Manager with hands-on experience leading end-to-end UX across ride-hailing ecosystems (Customer, Driver, and Merchant apps), healthcare PWAs, digital book e-commerce, and 18+ client websites.
+                I am Jordan Radinka Tadeo, a UI/UX Designer and Product Manager with 4+ years of experience across ride-hailing, e-commerce, healthcare PWAs, and company profile websites, delivering Customer, Driver, and Merchant apps with 11,000+ downloads and cutting driver activation time from 7x24h to 2x24h (~71% faster).
               </p>
             </div>
 

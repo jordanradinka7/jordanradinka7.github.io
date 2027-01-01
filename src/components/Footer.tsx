@@ -6,8 +6,7 @@ import {
 } from './MotionPrimitives';
 import { smoothScrollToHash } from '../utils/scroll';
 
-const EMAIL_COMPOSE_URL =
-  'https://mail.google.com/mail/?view=cm&fs=1&to=jordanradinka7@gmail.com';
+const EMAIL_HREF = 'mailto:jordanradinka7@gmail.com';
 
 export function Footer() {
   return (
@@ -49,9 +48,7 @@ export function Footer() {
 
           <div className="mt-8 w-full max-w-[320px] sm:max-w-none flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4">
             <a
-              href={EMAIL_COMPOSE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={EMAIL_HREF}
               className="inline-flex w-full sm:w-auto items-center justify-center min-h-[46px] sm:min-h-[44px] rounded-[3px] bg-[#FFFFFF] px-4 sm:px-5 py-2.5 text-[13px] sm:text-[16px] font-semibold uppercase leading-[20px] text-[#000000] hover:bg-[#D2FF98] transition-colors"
             >
               jordanradinka7@gmail.com
@@ -66,7 +63,7 @@ export function Footer() {
           </div>
 
           <div className="pt-14 sm:pt-16 flex flex-wrap items-center justify-center gap-10">
-            <TextRollLink label="EMAIL" href={EMAIL_COMPOSE_URL} showArrow external />
+            <TextRollLink label="EMAIL" href={EMAIL_HREF} showArrow />
             <TextRollLink
               label="LINKEDIN"
               href="https://www.linkedin.com/in/jordan-radinka"
@@ -105,9 +102,7 @@ export function Footer() {
           <div className="flex items-center gap-3">
             <ToggleShape />
             <a
-              href={EMAIL_COMPOSE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={EMAIL_HREF}
               className="text-sm sm:text-base text-[#FFFFFF]/80 hover:text-[#B8FF34] transition-colors lowercase"
             >
               jordanradinka7@gmail.com
