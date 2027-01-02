@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <rect width="100" height="100" rx="18" fill="#A1F51E" />
+  <rect x="10" y="18" width="80" height="7" fill="#0B0B0B" />
+  <text
+    x="50"
+    y="59"
+    text-anchor="middle"
+    font-family="Inter, Arial Black, Arial, sans-serif"
+    font-weight="900"
+    font-size="29"
+    letter-spacing="1.5"
+    fill="#0B0B0B"
+  >JRDN</text>
+  <path d="M10 73 Q50 59 90 73 L90 80 Q50 66 10 80 Z" fill="#0B0B0B" />
+</svg>
